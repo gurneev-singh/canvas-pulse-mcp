@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pulse Defender — Broken Demo Build</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px;
+      background: #0b1020;
+      color: #e2e8f0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 960px;
+      margin: 0 auto 16px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 22px;
+      letter-spacing: 0.02em;
+      color: #38bdf8;
+    }
+
+    .controls {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    button {
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+    }
+
+    .stage {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    #game-canvas {
+      display: block;
+      width: 960px;
+      height: 520px;
+      background: #050814;
+      border: 2px solid #1e293b;
+      border-radius: 12px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    /* INTENTIONAL BUG 1: Fixed 1560px width overflows 1280px viewport */
+    #hud-ticker {
+      margin-top: 16px;
+      width: 1560px;
+      padding: 12px 20px;
+      background: linear-gradient(90deg, #1e293b, #7f1d1d);
+      border: 1px solid #ef4444;
+      border-radius: 8px;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Pulse Defender (Debug Demo)</h1>
+    <div class="controls">
+      <span id="score-readout">Score: 0</span>
+      <button id="boost-btn" type="button">Activate Overdrive</button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <canvas id="game-canvas" width="960" height="520"></canvas>
+
+    <!-- INTENTIONAL BUG 1: Overflowing HUD element -->
+    <div id="hud-ticker">
+      WARNING: Sector 7 telemetry stream active — this banner is intentionally wider than the 1280px viewport to trigger horizontal layout overflow detection.
+    </div>
+  </main>
+
+  <script>
+    const canvas = document.getElementById("game-canvas");
+    const ctx = canvas.getContext("2d");
+    const boostBtn = document.getElementById("boost-btn");
+    const scoreEl = document.getElementById("score-readout");
+
+    const gameState = {
+      frame: 0,
+      score: 0,
+      overdrive: false,
+      // INTENTIONAL BUG 3: activeWave is undefined until initialized
+      activeWave: undefined
+    };
+
+    const orbs = Array.from({ length: 48 }, (_, index) => ({
+      x: (index * 73) % canvas.width,
+      y: (index * 47) % canvas.height,
+      vx: ((index % 5) + 1) * 0.7,
+      vy: ((index % 3) + 1) * 0.6,
+      r: 5 + (index % 6)
+    }));
+
+    console.warn("Pulse Defender: running unoptimized debug render loop.");
+
+    function simulatePhysicsBottleneck() {
+      // INTENTIONAL BUG 2: Periodic CPU stall (~58ms) every 10th frame causes jank spikes > 33.3ms
+      const stallUntil = performance.now() + 58;
+      while (performance.now() < stallUntil) {
+        Math.sqrt(Math.random() * 10000);
+      }
+    }
+
+    function renderFrame() {
+      gameState.frame += 1;
+
+      if (gameState.frame % 10 === 0) {
+        simulatePhysicsBottleneck();
+      }
+
+      ctx.fillStyle = "rgba(5, 8, 20, 0.35)";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      for (const orb of orbs) {
+        orb.x += orb.vx * (gameState.overdrive ? 2.2 : 1);
+        orb.y += orb.vy * (gameState.overdrive ? 2.2 : 1);
+
+        if (orb.x < orb.r || orb.x > canvas.width - orb.r) orb.vx *= -1;
+        if (orb.y < orb.r || orb.y > canvas.height - orb.r) orb.vy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(orb.x, orb.y, orb.r, 0, Math.PI * 2);
+        ctx.fillStyle = gameState.overdrive ? "#f97316" : "#38bdf8";
+        ctx.fill();
+      }
+
+      // Draw center pulse ring
+      const pulseRadius = 40 + Math.sin(gameState.frame * 0.08) * 16;
+      ctx.beginPath();
+      ctx.arc(canvas.width / 2, canvas.height / 2, pulseRadius, 0, Math.PI * 2);
+      ctx.strokeStyle = "#a855f7";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      gameState.score += 1;
+      scoreEl.textContent = "Score: " + gameState.score;
+
+      requestAnimationFrame(renderFrame);
+    }
+
+    boostBtn.addEventListener("click", () => {
+      // INTENTIONAL BUG 3: Uncaught TypeError when clicking Activate Overdrive
+      gameState.overdrive = true;
+      gameState.activeWave.spawnRate *= 2;
+      boostBtn.textContent = "Overdrive Active";
+    });
+
+    requestAnimationFrame(renderFrame);
+  </script>
+</body>
+</html>

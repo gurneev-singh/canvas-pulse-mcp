@@ -1,0 +1,6 @@
+node_modules/
+dist/
+examples/inspect-screenshot.*
+examples/after-click-screenshot.*
+*.log
+.DS_Store
