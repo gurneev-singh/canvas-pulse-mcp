@@ -1,13 +1,15 @@
-import { writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
 
+const saveDocs = process.argv.includes('--docs');
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const projectDir = path.resolve(__dirname, '..');
 const serverEntry = path.join(projectDir, 'dist', 'index.js');
 const demoUrl = pathToFileURL(path.join(projectDir, 'examples', 'broken-game.html')).href;
+const fixedUrl = `${demoUrl}?fixed=1`;
 
 const transport = new StdioClientTransport({
   command: process.execPath,
@@ -81,6 +83,35 @@ try {
   const clickPngPath = path.join(projectDir, 'examples', `after-click-screenshot.${clickExt}`);
   writeFileSync(clickPngPath, Buffer.from(interactRes.content[1].data, 'base64'));
   console.log('   Saved after-click screenshot:', clickPngPath, `(${interactRes.content[1].mimeType})`);
+
+  if (saveDocs) {
+    const docsDir = path.join(projectDir, 'docs');
+    mkdirSync(docsDir, { recursive: true });
+    writeFileSync(
+      path.join(docsDir, `demo-inspect.${inspectExt}`),
+      Buffer.from(inspectRes.content[1].data, 'base64')
+    );
+
+    console.log('\n7) Capturing fixed build screenshot (?fixed=1)...');
+    const fixedRes = await client.callTool({
+      name: 'inspect_page',
+      arguments: { url: fixedUrl, wait_ms: 900 },
+    });
+    const fixedData = JSON.parse(fixedRes.content[0].text);
+    const fixedExt = fixedRes.content[1].mimeType === 'image/jpeg' ? 'jpg' : 'png';
+    writeFileSync(
+      path.join(docsDir, `demo-fixed.${fixedExt}`),
+      Buffer.from(fixedRes.content[1].data, 'base64')
+    );
+    console.log(
+      '   Fixed build overflow:',
+      fixedData.horizontalOverflow,
+      '| Warnings:',
+      fixedData.counts.consoleWarnings,
+      '| Errors:',
+      fixedData.counts.pageErrors
+    );
+  }
 
   console.log('\nDone! Open the two PNG screenshots above to see what the MCP server captured.');
 } finally {

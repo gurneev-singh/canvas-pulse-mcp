@@ -116,16 +116,16 @@ This repo includes **Pulse Defender** ([`examples/broken-game.html`](examples/br
 
 <table>
   <tr>
-    <th width="50%">1. Initial Load (<code>inspect_page</code>)</th>
-    <th width="50%">2. After Clicking Overdrive (<code>interact_and_capture</code>)</th>
+    <th width="50%">1. Broken Build (<code>inspect_page</code> + <code>interact_and_capture</code>)</th>
+    <th width="50%">2. Fixed Build (Verified by <code>canvas-pulse-mcp</code>)</th>
   </tr>
   <tr>
-    <td><img src="docs/demo-inspect.png" alt="Pulse Defender initial inspect_page capture" /></td>
-    <td><img src="docs/demo-after-click.png" alt="Pulse Defender after clicking Activate Overdrive" /></td>
+    <td><img src="docs/demo-inspect.png" alt="Pulse Defender broken build with horizontal overflow" /></td>
+    <td><img src="docs/demo-fixed.png" alt="Pulse Defender fixed build with 0px overflow and Overdrive active" /></td>
   </tr>
   <tr>
-    <td>Catches <code>horizontalOverflow: true (440px)</code>, <code>1</code> startup warning, and <code>960x520</code> canvas dimensions.</td>
-    <td>Orbs & bolts shift to Overdrive orange and catches the <code>1</code> new <code>pageerror</code> on <code>spawnRate</code>.</td>
+    <td>Catches <code>440px</code> horizontal overflow (red banner clipped off right edge), <code>8</code> jank spikes (<code>20 FPS</code> 1% low), and the <code>spawnRate</code> crash on click.</td>
+    <td><code>0px</code> overflow (banner fits cleanly inside viewport), <code>0</code> jank spikes, and <strong>Overdrive Active</strong> running with <code>0</code> runtime errors.</td>
   </tr>
 </table>
 
