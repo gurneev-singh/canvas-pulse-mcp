@@ -9,7 +9,7 @@ import { registerDomSnapshotTool } from './tools/dom_snapshot.js';
 
 const server = new McpServer({
   name: 'canvas-pulse-mcp',
-  version: '1.0.0',
+  version: '1.0.1',
 });
 
 registerInspectPageTool(server);

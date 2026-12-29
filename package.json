@@ -1,6 +1,7 @@
 {
   "name": "canvas-pulse-mcp",
-  "version": "1.0.0",
+  "version": "1.0.1",
+  "mcpName": "io.github.gurneev-singh/canvas-pulse-mcp",
   "description": "Zero-config MCP server for inspecting and debugging live web apps, HTML5 Canvas, and WebGL games locally.",
   "type": "module",
   "main": "dist/index.js",

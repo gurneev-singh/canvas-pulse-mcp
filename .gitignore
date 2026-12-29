@@ -4,3 +4,5 @@ examples/inspect-screenshot.*
 examples/after-click-screenshot.*
 *.log
 .DS_Store
+mcp-publisher.exe
+mcp-publisher*.tar.gz
