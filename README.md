@@ -1,21 +1,37 @@
-```text
+<div align="center">
+<table>
+<tr>
+<td>
+<pre>
    ______                               ____        __
   / ____/___ _____ _   ______ ______   / __ \__  __/ /_____ ___
  / /   / __ `/ __ \ | / / __ `/ ___/  / /_/ / / / / / ___/ _ \
 / /___/ /_/ / / / / |/ / /_/ (__  )  / ____/ /_/ / (__  )  __/
 \____/\__,_/_/ /_/|___/\__,_/____/  /_/    \__,_/_/____/\___/
-```
+</pre>
+</td>
+</tr>
+</table>
 
-**Zero-Config MCP Server for Live Web Apps, HTML5 Canvas, and WebGL Game Debugging**
+<p><strong>Zero-Config MCP Server for Live Web Apps, HTML5 Canvas, and WebGL Game Debugging</strong></p>
 
-[![npm version](https://img.shields.io/npm/v/canvas-pulse-mcp?color=38bdf8&style=flat-square)](https://www.npmjs.com/package/canvas-pulse-mcp)
-[![npm downloads](https://img.shields.io/npm/dm/canvas-pulse-mcp?color=a855f7&style=flat-square)](https://www.npmjs.com/package/canvas-pulse-mcp)
-[![MCP Registry](https://img.shields.io/badge/MCP_Registry-io.github.gurneev--singh-22c55e?style=flat-square)](https://registry.modelcontextprotocol.io/v0.1/servers?search=canvas-pulse-mcp)
-[![License: MIT](https://img.shields.io/badge/license-MIT-64748b?style=flat-square)](LICENSE)
-[![Node 20+](https://img.shields.io/badge/node-%3E%3D20-339933?style=flat-square)](https://nodejs.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178c6?style=flat-square)](https://www.typescriptlang.org/)
+<p>
+  <a href="https://www.npmjs.com/package/canvas-pulse-mcp"><img src="https://img.shields.io/npm/v/canvas-pulse-mcp?color=38bdf8&style=flat-square" alt="npm version" /></a>
+  <a href="https://www.npmjs.com/package/canvas-pulse-mcp"><img src="https://img.shields.io/npm/dm/canvas-pulse-mcp?color=a855f7&style=flat-square" alt="npm downloads" /></a>
+  <a href="https://registry.modelcontextprotocol.io/v0.1/servers?search=canvas-pulse-mcp"><img src="https://img.shields.io/badge/MCP_Registry-io.github.gurneev--singh-22c55e?style=flat-square" alt="MCP Registry" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-64748b?style=flat-square" alt="MIT License" /></a>
+  <img src="https://img.shields.io/badge/node-%3E%3D20-339933?style=flat-square" alt="Node 20+" />
+  <img src="https://img.shields.io/badge/TypeScript-5.8-3178c6?style=flat-square" alt="TypeScript" />
+</p>
 
-[One-Line Install](#one-line-install) • [Live Demo](#live-demo-pulse-defender) • [How It Works](#how-the-closed-loop-works) • [4 MCP Tools](#tool-reference) • [Demo Prompts](#3-copy-pasteable-demo-prompts)
+<p>
+  <a href="#one-line-install">One-Line Install</a> •
+  <a href="#live-demo-pulse-defender">Live Demo</a> •
+  <a href="#how-the-closed-loop-works">How It Works</a> •
+  <a href="#tool-reference">4 MCP Tools</a> •
+  <a href="#3-copy-pasteable-demo-prompts">Demo Prompts</a>
+</p>
+</div>
 
 ---
 
