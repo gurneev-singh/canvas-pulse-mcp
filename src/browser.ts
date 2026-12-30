@@ -56,6 +56,9 @@ const CHROMIUM_ARGS = [
   '--enable-webgl',
   '--ignore-gpu-blocklist',
   '--disable-dev-shm-usage',
+  ...(process.platform === 'linux' && typeof process.getuid === 'function' && process.getuid() === 0
+    ? ['--no-sandbox', '--disable-setuid-sandbox']
+    : []),
 ];
 
 const MAX_CAPTURED_ENTRIES = 200;
