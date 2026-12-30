@@ -22,8 +22,14 @@ export function registerProfileFramesTool(server: McpServer): void {
     {
       title: 'Profile Frames',
       description:
-        'Injects a requestAnimationFrame monitor into the active page to measure average FPS, 1% low FPS, frame-time jank spikes (> 33.3ms), active <canvas> dimensions, and WebGL draw-call/context errors over duration_ms.',
+        'Injects a non-destructive requestAnimationFrame and WebGL draw-call monitor into the active page to measure average FPS, 1% low FPS, frame-time jank spikes (> 33.3ms), active <canvas> dimensions, and WebGL draw-call/context errors over duration_ms. Cleans up injected hooks when finished.',
       inputSchema: profileFramesInputSchema,
+      annotations: {
+        readOnlyHint: true,
+        destructiveHint: false,
+        idempotentHint: false,
+        openWorldHint: true,
+      },
     },
     async ({ url, duration_ms }) => {
       const { page } = await browserManager.ensurePage(url);

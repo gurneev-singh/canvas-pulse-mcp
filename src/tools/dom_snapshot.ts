@@ -20,8 +20,14 @@ export function registerDomSnapshotTool(server: McpServer): void {
     {
       title: 'DOM Snapshot',
       description:
-        'Returns a pruned, token-efficient accessibility and bounding-box tree rooted at selector (ignoring script/style tags and invisible nodes) so coding agents can locate interactive or overflowing elements without bloating context.',
+        'Returns a pruned, token-efficient accessibility and pixel bounding-box tree rooted at selector (ignoring script/style tags and invisible nodes, and flagging interactive or viewport-overflowing elements) so coding agents can locate UI/canvas targets without bloating context.',
       inputSchema: domSnapshotInputSchema,
+      annotations: {
+        readOnlyHint: true,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: true,
+      },
     },
     async ({ url, selector }) => {
       const { page } = await browserManager.ensurePage(url);

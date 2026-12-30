@@ -29,8 +29,14 @@ export function registerInspectPageTool(server: McpServer): void {
     {
       title: 'Inspect Page',
       description:
-        'Navigates a headless browser to a URL, captures console errors/warnings, uncaught page exceptions, failed network requests (HTTP >= 400 or aborted), layout overflow checks, and returns a structured JSON summary plus a PNG screenshot.',
+        'Navigates a headless browser to a URL, captures console errors/warnings, uncaught page exceptions, failed network requests (HTTP >= 400 or aborted), layout overflow checks (scrollWidth > innerWidth), and returns a structured JSON summary plus a compressed PNG/JPEG viewport screenshot. Read-only inspection that does not modify source files.',
       inputSchema: inspectPageInputSchema,
+      annotations: {
+        readOnlyHint: true,
+        destructiveHint: false,
+        idempotentHint: false,
+        openWorldHint: true,
+      },
     },
     async ({ url, wait_ms, viewport }) => {
       const targetViewport = viewport ?? DEFAULT_VIEWPORT;

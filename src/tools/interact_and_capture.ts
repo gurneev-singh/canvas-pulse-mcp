@@ -67,8 +67,14 @@ export function registerInteractAndCaptureTool(server: McpServer): void {
     {
       title: 'Interact and Capture',
       description:
-        'Executes a deterministic sequence of UI/game interactions (click selector or x/y, type text, press key, wait ms), captures any newly triggered console/runtime errors or failed requests during the interaction, and returns an after-action PNG screenshot plus error diff.',
+        'Executes a deterministic sequence of UI or game interactions (click selector or x/y, type text, press key, wait ms) in the active browser page, records newly triggered console/runtime errors or failed network requests during those steps, and returns an after-action PNG/JPEG screenshot plus an error diff.',
       inputSchema: interactAndCaptureInputSchema,
+      annotations: {
+        readOnlyHint: false,
+        destructiveHint: false,
+        idempotentHint: false,
+        openWorldHint: true,
+      },
     },
     async ({ url, actions }) => {
       const { page } = await browserManager.ensurePage(url);
