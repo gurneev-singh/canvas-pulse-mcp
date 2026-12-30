@@ -19,6 +19,7 @@
   <a href="https://www.npmjs.com/package/canvas-pulse-mcp"><img src="https://img.shields.io/npm/v/canvas-pulse-mcp?color=38bdf8&style=flat-square" alt="npm version" /></a>
   <a href="https://www.npmjs.com/package/canvas-pulse-mcp"><img src="https://img.shields.io/npm/dm/canvas-pulse-mcp?color=a855f7&style=flat-square" alt="npm downloads" /></a>
   <a href="https://registry.modelcontextprotocol.io/v0.1/servers?search=canvas-pulse-mcp"><img src="https://img.shields.io/badge/MCP_Registry-io.github.gurneev--singh-22c55e?style=flat-square" alt="MCP Registry" /></a>
+  <a href="https://glama.ai/mcp/servers/gurneev-singh/canvas-pulse-mcp"><img src="https://glama.ai/mcp/servers/gurneev-singh/canvas-pulse-mcp/badges/score.svg" alt="canvas-pulse-mcp MCP server" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-64748b?style=flat-square" alt="MIT License" /></a>
   <img src="https://img.shields.io/badge/node-%3E%3D20-339933?style=flat-square" alt="Node 20+" />
   <img src="https://img.shields.io/badge/TypeScript-5.8-3178c6?style=flat-square" alt="TypeScript" />
